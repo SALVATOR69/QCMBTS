@@ -1,0 +1,308 @@
+
+:root{
+    --nav-width:    250px;
+    --nav-offset:   10px;
+    --content-gap:  40px;
+    --gradient-1 :  #183447;
+    --gradient-2 :  #245568;
+    --accent-1 :    #8bbdb4;
+    --hero-gradient-1: #f4f7f7;
+    --hero-gradient-2: #e8eff1;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    background-color: #f1f4f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-left: calc( var(--nav-width) + var(--nav-offset) + var(--content-gap) );
+    
+    
+}
+.nav-container{
+    transition: width 0.3s ease;
+    /*  */
+    /* border: 2px solid red; */
+    background: linear-gradient(to right bottom,  var(--gradient-1), var(--gradient-2) );
+    border-radius: 20px;
+    /*  */
+    position: fixed;
+    top: var(--nav-offset);
+    left: var(--nav-offset);
+    height: calc(100vh - 20px);
+    width: var(--nav-width);
+    /*  */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /*  */
+    padding: 20px;
+}
+.nav-head{
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: var(--accent-1) ridge 2px;
+    gap: 10px;
+    padding: 20px 10px;
+
+}
+.nav-head-img{
+    background-color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+.nav-container-link{
+    /* border: 2px solid red; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    height: 70%;
+    margin-top: auto;
+}
+
+/* dok l buttons */
+.nav-container-link a{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    /* border: 2px solid lime; */
+    /*  */
+    font-weight: bolder;
+    text-decoration: none;
+    color: #f4f7f8;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: var(--accent-1) ridge 2px;
+
+}
+.nav-container-link a:hover{
+    background-color: #dcece8;
+    color: #183447;
+    transform: translateY(-4px);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.nav-foot{
+    margin-top: auto;
+    /* border: 2px solid lime; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: var(--accent-1) ridge 2px;
+
+}
+.nav-img{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e8eff1;
+}
+.nav-foot-txt, .nav-head-txt{
+    color: #f4f7f8;
+}
+/*  */
+/* HERO HNAYA TAYBDA */
+/*  */
+.hero-container{
+    /* border: 2px solid red; */
+    position: relative;
+    border-radius: 20px;
+    background: linear-gradient(to left bottom, var(--hero-gradient-1), var(--hero-gradient-2));
+    padding: 20px;
+    top: 10px;
+    right: 10px;
+    margin-bottom: 10px;
+    height: calc(100vh - 20px);
+    z-index: 0;
+}
+.hero-title{
+    width: 60%;
+    margin-top: 40px;
+    margin-left: 40px;
+    position: static;
+    /* border: 2px solid lime; */
+}
+.hero-title-txt{
+    font-size: 2.5rem;
+    line-height: 1.2;
+    padding: 30px;
+    text-align: center;
+    color: #183447;
+}
+.hero-title, .hero-pg{
+    border: #dce5e9 ridge 2px;
+    box-shadow: 0 8px 24px rgba(24, 52, 71, 0.08);
+    background-color: #ffffff;
+    border-radius: 20px;
+    /*  */
+    margin-left: auto;
+    margin-right: auto;
+}
+.hero-pg{
+    position: static;
+    margin-right: 40px;
+    margin-top: 40px;
+    margin-left: 40px;
+    /* border: 2px solid lime; */
+}
+.hero-pg-txt{
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 20px 30px;
+    color: #465761;
+}
+/* result pancart */
+.cnx-res{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    top: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 10px;
+    padding: 30px;
+    border: #dce5e9 ridge 2px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(24, 52, 71, 0.08);
+    align-items: center;
+    font-weight: bold;
+    color: #183447;
+    font-size: 1.2rem;
+}
+
+/*  */
+/* dak display li andiro fih animations */
+/*  */
+.hero-bg{
+    position: absolute;
+    inset: 0;
+    background-color: #e8eff1;
+    /* border-radius: 20px; */
+    z-index: -1;
+}
+/*  */
+/* LOGIN */
+/*  */
+.login-container{
+    padding: 40px 20px;
+}
+.login-form{
+    max-width: 420px;
+    margin: 0 auto;
+}
+.login-form fieldset{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px;
+    border: #dce5e9 ridge 2px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(24, 52, 71, 0.08);
+}
+.login-form legend{
+    padding: 0 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--gradient-1);
+}
+.login-form label{
+    font-weight: 600;
+    color: #465761;
+}
+.login-form input{
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #dce5e9;
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.login-form input:focus{
+    outline: none;
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 3px rgba(139, 189, 180, 0.35);
+}
+.login-form button{
+    margin-top: 10px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bolder;
+    cursor: pointer;
+    color: #f4f7f8;
+    background: linear-gradient(to right bottom, var(--gradient-1), var(--gradient-2));
+    border: var(--accent-1) ridge 2px;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.login-form button:hover{
+    transform: translateY(-4px);
+}
+
+/*  */
+/* RESPONSIVE */
+/*  */
+@media (max-width: 750px) {
+    :root{
+        --nav-width: 100px;
+    }
+    .nav-container-link a{
+        font-size: .8rem;
+    }
+    .nav-head-txt, .nav-foot-txt{
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    :root{
+        --content-gap: 15px;
+    }
+    .nav-container{
+        padding: 10px;
+    }
+    .nav-container-link a{
+        padding: 12px 4px;
+        font-size: .75rem;
+    }
+    .hero-container{
+        padding: 10px;
+        height: auto;
+        min-height: calc(100vh - 20px);
+    }
+    .hero-title, .hero-pg{
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .hero-title-txt{
+        font-size: 1.6rem;
+        padding: 15px;
+    }
+    .hero-pg-txt{
+        padding: 15px;
+    }
+    .login-container{
+        padding: 20px 0;
+    }
+    .login-form fieldset{
+        padding: 20px;
+    }
+}
