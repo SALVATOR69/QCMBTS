@@ -1,3 +1,7 @@
+<?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,54 +41,106 @@
         echo "</tr>";
     }
     $sql = "SELECT id, nom FROM users where fonction = 'prof'";
-    $stm = $con->query($sql);
+    $pstm = $con->query($sql);
+    ?>
+
+    <?php
+        if (isset($_GET['action'])){
+            $sql = "";
+            $code = $_GET['code'];
+
+            if($_GET['action'] === 'delete') {
+                $sql = "DELETE FROM modules WHERE code = ?";
+
+                $stm = $con->prepare($sql);
+                $stm->bind_param('s', $code);
+                $stm->execute();
+                header("Location: moduleManagment.php");
+                exit;
+            }
+
+            if ($_GET['action'] === 'modify') {
+                $sql = "SELECT * FROM modules AS m LEFT JOIN users AS u ON m.prof = u.id WHERE m.code = ?";
+
+                $stm = $con->prepare($sql);
+                $stm->bind_param('s', $code);
+                $stm->execute();
+
+                $line = $stm->get_result()->fetch_assoc();
+                // code to load data from db to inputs so when it's saved it changes it in the db 
+                // idk if I can do it w php or do I have to javascript it
+            }
+        }
     ?>
     <form action="" method="post">
     <tr>
         <td>
-            <input type="text" name="code" id="" placeholder="code">
+            <?php echo "<input type=\"text\" name=\"code\" placeholder=\"code\" value=\"".($line['code']??'')."\" required>"; ?>
         </td>
         <td>
-            <input type="text" name="libelle" id="" placeholder="libelle">
-
+            <?php echo "<input type=\"text\" name=\"libelle\" placeholder=\"libelle\" value=\"".($line['libelle']??'')."\" required>"; ?>
         </td>
         <td>
-            <input type="text" name="nb_heurs" id="" placeholder="nombre d'heurs">
-
+            <?php echo "<input type=\"text\" name=\"nb_heurs\" placeholder=\"nombre d'heurs\" value=\"".($line['nb_heurs']??'')."\" required>"; ?>
         </td>
         <td>
 
-            <select name="profList" id="">
+            <select name="profs">
                 <?php 
-                    while($res = $stm->fetch_assoc()){
-                        echo "<option value=\"".$res['id']."\">";
+                    while($res = $pstm->fetch_assoc()){
+                        echo "<option value=\"".($res['id'])."\"".(($line['prof']??null) == $res['id']?" selected":"").">";
                         echo $res['nom'];
                         echo "</option>";
-                    }
-
-                    if (isset($_GET['action'])){
-                        $sql = "";
-                        $code = $_GET['code'];
-                        if($_GET['action'] === 'delete') 
-                            $sql = "DELETE FROM modules WHERE code = ?";
-                        if ($_GET['action'] === 'modify') {
-                            // code to load data from db to inputs so when it's saved it changes it in the db 
-                            // idk if I can do it w php or do I have to javascript it
-                        }
-                        $stm = $con->prepare($sql);
-                        $stm->bind_param('s', $code);
-                        $stm->execute();
                     }
                 ?>
             </select>
         </td>
         <td>
-            <a href="?action=add">save / new</a>
+            <input type="submit" value="save / new">
             <!-- logic to save if code not exists in db else modify it  -->
+             <!-- MOSTLY DONE JUST NEED TO BLOCK WRITING ON THE CODE WHEN MODULE LOADED   -->
         </td>
     </tr>
     </form>
+<?php 
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $sql = "SELECT * FROM modules WHERE code = ?";
+        $stm = $con->prepare($sql);
+        $stm->bind_param('s', $_POST['code']);
+        $stm->execute();
+        $res = $stm->get_result();
+        if ($res->num_rows == 0) {
+            $addsql = "INSERT INTO modules (code, libelle, nb_heurs, prof) VALUES (?, ?, ?, ?)";
+            $stm = $con->prepare($addsql);
+            $stm->bind_param(
+                'ssii',
+                $_POST['code'],
+                $_POST['libelle'],
+                $_POST['nb_heurs'],
+                $_POST['profs']
+            );
+            $stm->execute();
+            header("Location: moduleManagment.php");
+            exit;
+        }else{
+            $updtsql = "UPDATE modules SET libelle = ?, nb_heurs = ?, prof = ? WHERE code = ?";
+            $stm = $con->prepare($updtsql);
+            $stm->bind_param(
+                'siis',
+                $_POST['libelle'],
+                $_POST['nb_heurs'],
+                $_POST['profs'],
+                $_POST['code']
+            );
+            $stm->execute();
+            header("Location: moduleManagment.php");
+            exit;
+        }
+    }
+
+?>
+
 </table>
-    
+
 </body>
 </html>
