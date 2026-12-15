@@ -19,10 +19,9 @@ body{
     min-height: 100vh;
     background-color: #f1f4f6;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-left: calc( var(--nav-width) + var(--nav-offset) + var(--content-gap) );
-    
-    
+    margin-left: calc( var(--nav-width) + var(--nav-offset) + var(--content-gap) );  
 }
+
 .nav-container{
     transition: width 0.3s ease;
     /*  */
