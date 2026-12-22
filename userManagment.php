@@ -1,6 +1,7 @@
 <?php
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
+require_once("includes/auth.php");
 include("includes/db/connection.php");
 
 function h($v){ return htmlspecialchars($v ?? '', ENT_QUOTES); }

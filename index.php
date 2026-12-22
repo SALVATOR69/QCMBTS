@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,18 @@
 
 </head>
 <body>
+    <?php
+    session_start();
+    $scriptName = $_SERVER['SCRIPT_NAME'] ?? '/';
+    $segments = array_values(array_filter(explode('/', trim($scriptName, '/'))));
+    $appBase = $segments ? '/' . $segments[0] : '';
+    if (!empty($_SESSION['user'])) {
+        $r = $_SESSION['user']['fonction'];
+        $to = ['etud' => $appBase . '/dashboard/etud/exams.php', 'prof' => $appBase . '/dashboard/prof/exams.php', 'admin' => $appBase . '/userManagment.php'][$r] ?? $appBase . '/index.php';
+        header("Location: $to");
+        exit;
+    }
+    ?>
     <!--  -->
     <!-- Hamburger Menue -->
     <!--  -->
